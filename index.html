@@ -781,6 +781,15 @@ html .cdown .cd-title{white-space:nowrap;font-size:clamp(38px,11vw,80px)!importa
 @media (min-width:960px){.hero .date{font-size:clamp(28px,2.4vw,38px)!important}}
 /* ouverture : « Vous êtes invités au mariage de » en bas, au-dessus des prénoms */
 #intro .dbot .dinv{display:block;font-family:var(--sans);font-size:clamp(10.5px,2.9vw,13px);letter-spacing:.3em;text-transform:uppercase;font-weight:500;margin-bottom:6px}
+/* carte « De la maison à la mosquée » : sommet en arche mauresque */
+#lieu .lieu-ombre{filter:drop-shadow(0 18px 22px rgba(35,45,30,.35)) drop-shadow(0 2px 3px rgba(35,45,30,.2))}
+#lieu .wrap.paper{--ah:200px;box-shadow:none!important;padding-top:calc(var(--ah)*.62 + 14px)!important;
+  -webkit-mask:url(img/carte-arche-masque.svg) 0 0/100% var(--ah) no-repeat,linear-gradient(#000 0 0) 0 calc(var(--ah) - 1px)/100% 100% no-repeat;
+  mask:url(img/carte-arche-masque.svg) 0 0/100% var(--ah) no-repeat,linear-gradient(#000 0 0) 0 calc(var(--ah) - 1px)/100% 100% no-repeat}
+#lieu .wrap.paper::before{top:var(--ah)!important;border-top:0!important}
+#lieu .stop p{text-align:center}
+#lieu .wrap.paper::after{content:"";position:absolute;left:10px;right:10px;top:15px;height:calc(var(--ah) - 15px);pointer-events:none;
+  background:url(img/carte-arche-filet.svg) 0 0/100% 100% no-repeat}
 </style>
 </head>
 <body>
@@ -857,6 +866,7 @@ html .cdown .cd-title{white-space:nowrap;font-size:clamp(38px,11vw,80px)!importa
   </section>
 
   <section id="lieu">
+    <div class="lieu-ombre">
     <div class="wrap paper">
       <div class="chap label">Chapitre II</div>
       <h2 class="trip"><span class="fitl"><span class="s">De la maison</span> <span class="trip-a">à la</span> <span class="s">mosquée</span></span></h2>
@@ -881,6 +891,7 @@ html .cdown .cd-title{white-space:nowrap;font-size:clamp(38px,11vw,80px)!importa
           </div>
         </li>
       </ol>
+    </div>
     </div>
   </section>
 
@@ -1064,6 +1075,10 @@ const $i=id=>document.getElementById(id);
   function size(){h.style.fontSize='';const cs=getComputedStyle(h.parentElement);const avail=h.parentElement.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-16;const fs=parseFloat(getComputedStyle(h).fontSize),w=f.getBoundingClientRect().width;
     if(w>avail&&w>0)h.style.fontSize=(fs*avail/w*.97).toFixed(2)+'px'}
   size();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(size);addEventListener('resize',size);})();
+/* carte « De la maison à la mosquée » : hauteur de l'arche selon la largeur */
+(function(){const c=document.querySelector('#lieu .wrap.paper');if(!c)return;
+  const fit=()=>{const w=c.clientWidth;c.style.setProperty('--ah',Math.round(Math.min(w*.5,250))+'px')};fit();
+  if(window.ResizeObserver)new ResizeObserver(fit).observe(c);else addEventListener('resize',fit)})();
 </script>
 
 </body>
