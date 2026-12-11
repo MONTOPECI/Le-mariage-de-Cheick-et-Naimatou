@@ -779,6 +779,8 @@ html .cdown .cd-title{white-space:nowrap;font-size:clamp(38px,11vw,80px)!importa
 /* accueil : date dans la police du mariage */
 .hero .date{font-family:var(--lejour)!important;font-weight:400!important;font-size:clamp(24px,7vw,32px)!important;letter-spacing:.16em!important;color:#866628}
 @media (min-width:960px){.hero .date{font-size:clamp(28px,2.4vw,38px)!important}}
+/* ouverture : « Vous êtes invités au mariage de » en bas, au-dessus des prénoms */
+#intro .dbot .dinv{display:block;font-family:var(--sans);font-size:clamp(10.5px,2.9vw,13px);letter-spacing:.3em;text-transform:uppercase;font-weight:500;margin-bottom:6px}
 </style>
 </head>
 <body>
@@ -786,8 +788,7 @@ html .cdown .cd-title{white-space:nowrap;font-size:clamp(38px,11vw,80px)!importa
 
 <!-- ================= OUVERTURE ================= -->
 <div id="intro" role="button" aria-label="Ouvrir l'invitation" tabindex="0">
-  <div class="dtop"><span>Vous êtes invités<br>au mariage de</span></div>
-  <div class="dbot"><b>Naïmath <span class="ampg" role="img" aria-label="et"></span> Niffat</b></div>
+  <div class="dbot"><span class="dinv">Vous êtes invités au mariage de</span><b>Naïmath <span class="ampg" role="img" aria-label="et"></span> Niffat</b></div>
   <div class="dbg" aria-hidden="true"></div>
   <video class="dvid" src="media/ouverture-portes.mp4?v=6" poster="media/ouverture-portes.jpg?v=6" muted playsinline preload="auto" aria-hidden="true"></video>
   <div class="hint">Touchez pour ouvrir<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4"/></svg></div>
