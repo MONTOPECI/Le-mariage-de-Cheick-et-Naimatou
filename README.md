@@ -1,4 +1,4 @@
-# Mariage de Cheick & Naïmatou
+# Mariage de Naïmath & Niffat
 
 Site d'invitation (date et lieu à compléter) — créé à partir du site Mariage-borba.
 

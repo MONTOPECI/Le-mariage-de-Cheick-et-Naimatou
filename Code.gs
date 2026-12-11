@@ -1,5 +1,5 @@
 /**
- * API du mariage de Cheick & Naïmatou — version 2
+ * API du mariage de Naïmath & Niffat — version 2
  * — enregistre les réponses des invités (RSVP)
  * — gère le plan de table et le plan de la salle de l'Espace mariés
  * — permet aux invités de retrouver leur table sur le plan
