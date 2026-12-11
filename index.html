@@ -719,6 +719,27 @@ html,body{background:#f7f2e8 url(img/papier-ivoire.jpg) 0 0/640px repeat!importa
 .hero .arch::after{inset:0!important;border:0!important;border-radius:0!important;background:url(img/arche-filet.svg) 0 0/100% 100% no-repeat;z-index:2}
 .hero .arch img{object-position:50% 0%}
 .hero-media{filter:drop-shadow(0 18px 22px rgba(70,45,20,.28)) drop-shadow(0 2px 3px rgba(70,45,20,.18))}
+/* ===== Accueil : cadre en papier découpé façon dentelle autour de l'arche ===== */
+.arch-wrap{position:relative;width:var(--aw)}
+.arch-wrap .lace{position:absolute;z-index:0;left:-9.05%;top:calc(var(--aw)*-.091);width:118.09%;height:auto;max-width:none;pointer-events:none}
+.hero .arch{aspect-ratio:300/410!important;z-index:1}
+.hero-media{margin-top:calc(var(--aw)*.085)}
+.hero .lace{transition:opacity 1.6s ease .4s,transform 2.4s cubic-bezier(.2,.7,.2,1) .4s}
+.pre .hero .lace{opacity:0;transform:scale(1.06)}
+/* ===== « Le grand jour » : carte verte sobre, sans photo ===== */
+html .cdown{background:transparent!important;padding:clamp(28px,6vw,56px) 16px clamp(56px,9vw,96px)!important;min-height:0!important;display:block!important;color:#fbf6ea}
+html .cdown::after{display:none}
+.cd-card{position:relative;max-width:660px;margin:0 auto;background:#5f7058 url(img/papier-vert.jpg) 0 0/420px repeat;border-radius:4px;
+  padding:clamp(46px,10vw,72px) clamp(18px,5.5vw,56px) clamp(40px,9vw,64px);box-shadow:0 26px 44px -28px rgba(35,45,30,.75),0 2px 4px rgba(35,45,30,.18)}
+.cd-card::before,.cd-card::after{content:"";position:absolute;pointer-events:none;border-radius:2px}
+.cd-card::before{inset:9px;border:1px solid rgba(222,196,140,.6)}
+.cd-card::after{inset:14px;border:1px solid rgba(222,196,140,.25)}
+html .cdown .cd-title{color:#fbf6ea}
+html .cdown .cd-logo{height:clamp(46px,12vw,62px)!important;margin:6px auto 0!important}
+html .cdown .cd-txt{margin-top:20px!important;text-shadow:none!important;color:rgba(251,246,234,.92)}
+html .cdown .countdown{margin-top:30px!important;width:auto}
+html .cdown .cd{background:rgba(251,246,234,.05);border-color:rgba(222,196,140,.5);-webkit-backdrop-filter:none;backdrop-filter:none}
+html .cdown .cd small{color:rgba(237,222,186,.9)}
 </style>
 </head>
 <body>
@@ -741,7 +762,9 @@ html,body{background:#f7f2e8 url(img/papier-ivoire.jpg) 0 0/640px repeat!importa
 <main id="top">
   <header class="hero">
     <div class="hero-media">
-      <div class="arch"><img src="img/couple-cn.jpg" alt="Cheick et Naïmatou" width="900" height="1350" fetchpriority="high"></div>
+      <div class="arch-wrap"><img class="lace" src="img/arche-dentelle.svg" alt="" aria-hidden="true">
+        <div class="arch"><img src="img/couple-cn.jpg" alt="Cheick et Naïmatou" width="900" height="1350" fetchpriority="high"></div>
+      </div>
     </div>
     <div class="hero-txt">
     <h1 class="names"><span class="fitl"><span class="s">Cheick</span> <span class="amp"><span class="ampg" role="img" aria-label="et"></span></span> <span class="s">Naïmatou</span></span></h1>
@@ -752,14 +775,16 @@ html,body{background:#f7f2e8 url(img/papier-ivoire.jpg) 0 0/640px repeat!importa
   </header>
 
   <section class="cdown" id="compte">
-    <h2 class="cd-title">Le grand jour</h2>
-    <img class="cd-logo" src="img/cn-logo-creme.png" alt="" aria-hidden="true" width="892" height="918" loading="lazy">
-    <p class="cd-txt">Les plus belles histoires ne se racontent pas, elles se vivent.<br>Et puisque la nôtre mérite une belle fête, rendez-vous le 27&nbsp;décembre&nbsp;2026 pour écrire la suite avec nous&nbsp;!</p>
-    <div class="countdown" aria-label="Compte à rebours jusqu'au mariage">
-      <div class="cd"><b id="cd-d">00</b><small>Jours</small></div>
-      <div class="cd"><b id="cd-h">00</b><small>Heures</small></div>
-      <div class="cd"><b id="cd-m">00</b><small>Minutes</small></div>
-      <div class="cd"><b id="cd-s">00</b><small>Secondes</small></div>
+    <div class="cd-card">
+      <h2 class="cd-title">Le grand jour</h2>
+      <img class="cd-logo" src="img/cn-logo-creme.png" alt="" aria-hidden="true" width="892" height="918" loading="lazy">
+      <p class="cd-txt">Les plus belles histoires ne se racontent pas, elles se vivent.<br>Et puisque la nôtre mérite une belle fête, rendez-vous le 27&nbsp;décembre&nbsp;2026 pour écrire la suite avec nous&nbsp;!</p>
+      <div class="countdown" aria-label="Compte à rebours jusqu'au mariage">
+        <div class="cd"><b id="cd-d">00</b><small>Jours</small></div>
+        <div class="cd"><b id="cd-h">00</b><small>Heures</small></div>
+        <div class="cd"><b id="cd-m">00</b><small>Minutes</small></div>
+        <div class="cd"><b id="cd-s">00</b><small>Secondes</small></div>
+      </div>
     </div>
   </section>
 
