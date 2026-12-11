@@ -741,8 +741,17 @@ html .cdown .countdown{margin-top:30px!important;width:auto}
 html .cdown .cd{background:rgba(251,246,234,.05);border-color:rgba(222,196,140,.5);-webkit-backdrop-filter:none;backdrop-filter:none}
 html .cdown .cd small{color:rgba(237,222,186,.9)}
 @media (max-width:959px){.hero-media{margin-bottom:calc(var(--aw)*.09)!important}}
-/* logo qui défile dans le Jour J : monogramme or sur médaillon vert */
-.rose{background:#4f5f49!important;box-shadow:0 0 0 1.5px rgba(214,186,128,.9),0 0 0 4px rgba(79,95,73,.9),0 4px 12px rgba(20,28,18,.4)!important}
+/* logo qui défile dans le Jour J : médaille en or, monogramme gravé */
+.rose{width:58px!important;height:58px!important;margin:-29px 0 0 -29px!important;padding:0!important;border-radius:50%;
+  background:radial-gradient(circle at 34% 28%,#fff4cf 0,#f1d58e 14%,#d9b45f 36%,#b98f3e 62%,#9a7230 82%,#c9a14f 100%)!important;
+  box-shadow:inset 0 0 0 2px #e9cf86,inset 0 0 0 3.5px #8f6a2b,inset 0 0 0 5px #f3dc9a,inset 0 -3px 6px rgba(90,60,20,.45),inset 0 3px 5px rgba(255,248,220,.55),0 5px 12px rgba(20,28,18,.45),0 1px 2px rgba(20,28,18,.35)!important;filter:none!important}
+.rose img{display:none!important}
+.rose::before{content:"";position:absolute;inset:11px 12px 12px 12px;
+  background:linear-gradient(160deg,#7b5821,#5f4216 55%,#87622a);
+  -webkit-mask:url(img/cn-logo.png) center/contain no-repeat;mask:url(img/cn-logo.png) center/contain no-repeat;
+  filter:drop-shadow(0 .7px 0 rgba(255,244,205,.85)) drop-shadow(0 -.6px 0 rgba(70,45,12,.55))}
+.rose::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:linear-gradient(125deg,rgba(255,255,255,.55) 0,rgba(255,255,255,0) 30%,rgba(255,255,255,0) 62%,rgba(255,250,225,.28) 78%,rgba(255,255,255,0) 90%)}
 </style>
 </head>
 <body>
