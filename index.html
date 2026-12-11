@@ -779,6 +779,13 @@ html .cdown .cd-title{white-space:nowrap;font-size:clamp(38px,11vw,80px)!importa
 /* accueil : date dans la police du mariage */
 .hero .date{font-family:var(--lejour)!important;font-weight:400!important;font-size:clamp(24px,7vw,32px)!important;letter-spacing:.16em!important;color:#866628}
 @media (min-width:960px){.hero .date{font-size:clamp(28px,2.4vw,38px)!important}}
+/* ouverture (mobile) : la vidéo commence sous le texte d'invitation, qui reste hors du cadre de la porte */
+@media (max-aspect-ratio:3/4){
+  #intro .dvid{top:calc(env(safe-area-inset-top,0px) + 12.5vh);height:calc(100% - 12.5vh - env(safe-area-inset-top,0px));object-position:50% 100%;
+    -webkit-mask:linear-gradient(to bottom,transparent 0,#000 7%);mask:linear-gradient(to bottom,transparent 0,#000 7%)}
+  #intro .dbg{filter:blur(30px) brightness(.62)!important}
+  #intro .dtop{top:calc(env(safe-area-inset-top,0px) + 2.6vh)!important}
+}
 </style>
 </head>
 <body>
