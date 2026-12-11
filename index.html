@@ -721,7 +721,7 @@ html,body{background:#f7f2e8 url(img/papier-ivoire.jpg) 0 0/640px repeat!importa
 .hero-media{filter:drop-shadow(0 18px 22px rgba(70,45,20,.28)) drop-shadow(0 2px 3px rgba(70,45,20,.18))}
 /* ===== Accueil : cadre en papier découpé façon dentelle autour de l'arche ===== */
 .arch-wrap{position:relative;width:var(--aw)}
-.arch-wrap .lace{position:absolute;z-index:0;left:-6.58%;top:calc(var(--aw)*-.0667);width:113.15%;height:auto;max-width:none;pointer-events:none}
+.arch-wrap .lace{position:absolute;z-index:0;left:-26.25%;top:calc(var(--aw)*-.2634);width:152.48%;height:auto;max-width:none;pointer-events:none}
 .hero .arch{aspect-ratio:300/410!important;z-index:1}
 .hero-media{margin-top:calc(var(--aw)*.06)}
 .hero .lace{transition:opacity 1.6s ease .4s,transform 2.4s cubic-bezier(.2,.7,.2,1) .4s}
@@ -799,7 +799,9 @@ html .cdown .cd-title{white-space:nowrap;font-size:clamp(38px,11vw,80px)!importa
 .fin-date{font-family:var(--lejour)!important;font-weight:400!important;font-size:clamp(20px,5.6vw,26px)!important;letter-spacing:.16em!important;color:#866628!important}
 /* accueil : ombre qui suit la dentelle, très estompée */
 .arch-wrap::after{display:none}
-.arch-wrap .lace{filter:drop-shadow(0 10px 14px rgba(70,45,20,.20)) drop-shadow(0 22px 34px rgba(70,45,20,.14));overflow:visible}
+.arch-wrap .lace{filter:drop-shadow(0 8px 12px rgba(70,45,20,.2)) drop-shadow(0 16px 24px rgba(70,45,20,.13))}
+.hero{overflow-x:clip}
+@supports not (overflow:clip){.hero{overflow-x:hidden}}
 </style>
 </head>
 <body>
@@ -821,7 +823,7 @@ html .cdown .cd-title{white-space:nowrap;font-size:clamp(38px,11vw,80px)!importa
 <main id="top">
   <header class="hero">
     <div class="hero-media">
-      <div class="arch-wrap"><img class="lace" src="img/arche-dentelle.svg" alt="" aria-hidden="true">
+      <div class="arch-wrap"><img class="lace" src="img/arche-dentelle.svg?v=3" alt="" aria-hidden="true">
         <div class="arch"><img src="img/couple-cn.jpg" alt="Naïmath et Niffat" width="900" height="1350" fetchpriority="high"></div>
       </div>
     </div>
