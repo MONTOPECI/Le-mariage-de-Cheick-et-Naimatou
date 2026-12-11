@@ -704,6 +704,15 @@ html,body{background:#f7f2e8 url(img/papier-ivoire.jpg) 0 0/640px repeat!importa
 #intro .hint svg{stroke:#fbf3e2}
 #intro #skip{background:rgba(30,18,8,.35);color:#fbf3e2}
 #intro.open{cursor:default}
+#intro .dtop>span{font-size:clamp(12px,3.4vw,15px);letter-spacing:.32em;line-height:1.9;opacity:1}
+#intro .dbot{z-index:3;bottom:calc(env(safe-area-inset-bottom,0px) + 7.5vh);letter-spacing:0;color:#fbf3e2;text-shadow:0 1px 3px rgba(40,22,8,.75),0 0 18px rgba(40,22,8,.55)}
+#intro .dbot b{display:block;font-family:var(--calli);font-weight:400;font-size:clamp(34px,9.6vw,50px);line-height:1.1}
+/* traversée de la porte : zoom dans l'embrasure pendant que l'invitation apparaît derrière */
+#intro .dvid{transform-origin:50% 52%}
+#intro.through .dvid{transform:scale(1.7);transition:transform 2s cubic-bezier(.45,0,.2,1)}
+#intro.through .dbg{opacity:0;transition:opacity 1.2s ease}
+#intro.gone.through{transition:opacity 1.5s cubic-bezier(.4,0,.6,1) .35s}
+@media (min-aspect-ratio:3/4){#intro.through .dvid{transform:translateX(-50%) scale(1.7)}#intro .dvid{transform-origin:50% 52%}}
 </style>
 </head>
 <body>
@@ -711,7 +720,8 @@ html,body{background:#f7f2e8 url(img/papier-ivoire.jpg) 0 0/640px repeat!importa
 
 <!-- ================= OUVERTURE ================= -->
 <div id="intro" role="button" aria-label="Ouvrir l'invitation" tabindex="0">
-  <div class="dtop"><span>Mariage</span><b>Cheick <span class="ampg" role="img" aria-label="et"></span> Naïmatou</b></div>
+  <div class="dtop"><span>Vous êtes invités<br>au mariage de</span></div>
+  <div class="dbot"><b>Cheick <span class="ampg" role="img" aria-label="et"></span> Naïmatou</b></div>
   <div class="dbg" aria-hidden="true"></div>
   <video class="dvid" src="media/ouverture-portes.mp4" poster="media/ouverture-portes.jpg" muted playsinline preload="auto" aria-hidden="true"></video>
   <div class="hint">Touchez pour ouvrir<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4"/></svg></div>
@@ -976,12 +986,15 @@ document.body.classList.add('locked','pre');
 let opened=false,ended=false;const dvid=intro.querySelector('.dvid');
 function enterSite(ok){
   if(ended)return;ended=true;
-  intro.classList.add('gone');document.body.classList.remove('locked','pre');if(ok)startMusic();setTimeout(()=>intro.remove(),1300)}
+  intro.classList.add('gone');document.body.classList.remove('locked','pre');if(ok)startMusic();setTimeout(()=>intro.remove(),2200)}
 function openInv(){
   if(opened)return;opened=true;const ok=audio();
   intro.classList.add('open'); // vidéo : les portes s'ouvrent, puis on entre sur l'accueil
   if(reduce||!dvid){setTimeout(()=>enterSite(ok),400);return}
-  const go=()=>enterSite(ok);
+  // dès que les battants s'écartent, on avance dans l'embrasure et l'invitation apparaît à travers la porte
+  const go=()=>{if(ended)return;intro.classList.add('through');enterSite(ok)};
+  const watch=()=>{if(ended)return;if(dvid.currentTime>=1.85)go();else requestAnimationFrame(watch)};
+  dvid.addEventListener('playing',()=>requestAnimationFrame(watch),{once:true});
   dvid.addEventListener('ended',go,{once:true});dvid.addEventListener('error',go,{once:true});
   setTimeout(go,6000); // sécurité si la vidéo ne se lance pas
   dvid.currentTime=0;const pr=dvid.play();if(pr&&pr.catch)pr.catch(go)}
