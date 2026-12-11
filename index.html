@@ -741,17 +741,9 @@ html .cdown .countdown{margin-top:30px!important;width:auto}
 html .cdown .cd{background:rgba(251,246,234,.05);border-color:rgba(222,196,140,.5);-webkit-backdrop-filter:none;backdrop-filter:none}
 html .cdown .cd small{color:rgba(237,222,186,.9)}
 @media (max-width:959px){.hero-media{margin-bottom:calc(var(--aw)*.09)!important}}
-/* logo qui défile dans le Jour J : médaille en or, monogramme gravé */
-.rose{width:58px!important;height:58px!important;margin:-29px 0 0 -29px!important;padding:0!important;border-radius:50%;
-  background:radial-gradient(circle at 34% 28%,#fff4cf 0,#f1d58e 14%,#d9b45f 36%,#b98f3e 62%,#9a7230 82%,#c9a14f 100%)!important;
-  box-shadow:inset 0 0 0 2px #e9cf86,inset 0 0 0 3.5px #8f6a2b,inset 0 0 0 5px #f3dc9a,inset 0 -3px 6px rgba(90,60,20,.45),inset 0 3px 5px rgba(255,248,220,.55),0 5px 12px rgba(20,28,18,.45),0 1px 2px rgba(20,28,18,.35)!important;filter:none!important}
-.rose img{display:none!important}
-.rose::before{content:"";position:absolute;inset:11px 12px 12px 12px;
-  background:linear-gradient(160deg,#7b5821,#5f4216 55%,#87622a);
-  -webkit-mask:url(img/cn-logo.png) center/contain no-repeat;mask:url(img/cn-logo.png) center/contain no-repeat;
-  filter:drop-shadow(0 .7px 0 rgba(255,244,205,.85)) drop-shadow(0 -.6px 0 rgba(70,45,12,.55))}
-.rose::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
-  background:linear-gradient(125deg,rgba(255,255,255,.55) 0,rgba(255,255,255,0) 30%,rgba(255,255,255,0) 62%,rgba(255,250,225,.28) 78%,rgba(255,255,255,0) 90%)}
+/* logo qui défile dans le Jour J : médaille en or réaliste, monogramme gravé, suspendue au fil */
+.rose{width:56px!important;height:64px!important;margin:-34px 0 0 -28px!important;padding:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;filter:none!important}
+.rose img{display:block!important;width:100%!important;height:100%!important;object-fit:contain}
 </style>
 </head>
 <body>
@@ -813,7 +805,7 @@ html .cdown .cd small{color:rgba(237,222,186,.9)}
       <h2 aria-label="Le jour J"><span class="s">Le jour</span> <img class="jj-img" src="img/j-logo.png" alt="" width="289" height="512"></h2>
             <div class="route" id="route">
         <div class="rail"><div class="rail-fill" id="railFill"></div></div>
-        <div class="rose" id="rose"><img src="img/cn-logo-or.png" alt="" width="868" height="902"></div>
+        <div class="rose" id="rose"><img src="img/medaille-or.png" alt="" width="235" height="270"></div>
         <ol class="steps"><li class="step"><div class="tm"><small>Jeudi</small>24 déc.</div><div class="dot emo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5v11h13v-11"/><path d="M10 20.5v-5h4v5"/><path d="M3 20.5h18"/></svg></div><div class="ev"><b>Lassiguili</b><span>Mise en chambre de la mariée · Domicile familial, Attoban</span></div></li><li class="step"><div class="tm"><small>Dimanche 27</small>9h00</div><div class="dot emo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.2c.6.5.6 1.2 0 1.7-.6-.5-.6-1.2 0-1.7z"/><path d="M7 13c0-3 2.4-5.2 5-6.6 2.6 1.4 5 3.6 5 6.6"/><path d="M6.5 13h11v7.5h-11z"/><path d="M10.5 20.5v-3a1.5 1.5 0 0 1 3 0v3"/><path d="M3.5 20.5V9.5M2.6 9.5h1.8M3.5 9.5 3.5 7"/><path d="M20.5 20.5V9.5M19.6 9.5h1.8M20.5 9.5V7"/><path d="M2 20.5h20"/></svg></div><div class="ev"><b>Fouroussiri</b><span>Mariage religieux · Grande mosquée de la Riviera Attoban</span></div></li><li class="step"><div class="tm"><small>Dimanche 27</small>12h00</div><div class="dot emo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 15.5a8 8 0 0 1 16 0z"/><path d="M3 15.5h18M3.5 18h17"/><path d="M12 7.5V6M10.5 6h3"/></svg></div><div class="ev"><b>Déjeuner</b><span>Sur l'esplanade de la mosquée</span></div></li><li class="step"><div class="tm"><small>Dimanche 27</small>16h00</div><div class="dot emo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5s-5.5 6.2-5.5 10.2a5.5 5.5 0 0 0 11 0C17.5 9.7 12 3.5 12 3.5z"/><path d="M9.3 14.2a2.8 2.8 0 0 0 2.7 2.6"/></svg></div><div class="ev"><b>Kounkoli</b><span>Lavage de tête de la mariée · Domicile familial</span></div></li></ol>
       </div>
     </div>
