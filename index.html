@@ -762,7 +762,7 @@ html .cdown .cd small{color:rgba(237,222,186,.9)}
 <canvas id="fx" aria-hidden="true"></canvas>
 
 <!-- ================= SITE ================= -->
-<nav class="topnav" id="topnav"><a class="brand" href="#top" aria-label="Accueil"><img src="img/cn-logo.png" alt="" width="868" height="902"></a><div class="links"><a href="#lieu">Lieu</a><a href="#jourj">Programme</a><a href="#matable">Ma table</a></div></nav>
+<nav class="topnav" id="topnav"><a class="brand" href="#top" aria-label="Accueil"><img src="img/cn-logo.png" alt="" width="868" height="902"></a><div class="links"><a href="#lieu">Lieu</a><a href="#jourj">Programme</a><a href="#tenue">Couleurs</a></div></nav>
 <main id="top">
   <header class="hero">
     <div class="hero-media">
@@ -774,7 +774,7 @@ html .cdown .cd small{color:rgba(237,222,186,.9)}
     <h1 class="names"><span class="fitl"><span class="s">Naïmath</span> <span class="amp"><span class="ampg" role="img" aria-label="et"></span></span> <span class="s">Niffat</span></span></h1>
     <div class="date">27 · 12 · 2026</div>
     <div class="place"><svg viewBox="0 0 16 20" aria-hidden="true"><path d="M8 19s6-6.2 6-11A6 6 0 0 0 2 8c0 4.8 6 11 6 11z"/><circle cx="8" cy="8" r="2.2"/></svg>Riviera Attoban · Abidjan</div>
-    <div class="btns"><a class="btn solid" id="cal" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg>Agenda</a></div>
+    <div class="btns"><a class="btn solid" href="#jourj">Découvrir le programme<svg viewBox="0 0 16 16" aria-hidden="true" style="margin:0 0 0 8px"><path d="M4 6l4 4 4-4"/></svg></a></div>
     </div>
   </header>
 
@@ -847,15 +847,6 @@ html .cdown .cd small{color:rgba(237,222,186,.9)}
     </div>
   </section>
 
-  <section id="matable">
-    <div class="wrap paper">
-      <div class="chap label">Chapitre IV</div>
-      <h2><span class="s">Trouver ma table</span></h2>
-      <p>Tapez votre nom pour découvrir votre table et votre place.</p>
-      <form id="ff" class="find"><input type="text" id="fnom" placeholder="Votre nom" aria-label="Votre nom" required><button class="btn solid" type="submit">Chercher</button></form>
-      <div id="fres" class="fres" aria-live="polite"></div>
-    </div>
-  </section>
 
   <footer class="fin">
     <img class="fin-logo" src="img/cn-logo-signature.png" alt="Logo du mariage de Naïmath et Niffat" width="868" height="1112" loading="lazy">
@@ -869,7 +860,6 @@ html .cdown .cd small{color:rgba(237,222,186,.9)}
 <button id="music" class="off" aria-label="Musique" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 18a3 3 0 1 1-2-2.83V5l12-2v12a3 3 0 1 1-2-2.83V7.3L9 8.7V18z"/></svg></button>
 
 <script src="config.js"></script>
-<script src="plan.js"></script>
 <script>
 const R=(a,b)=>a+Math.random()*(b-a);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -998,39 +988,12 @@ const T0=Date.UTC(2026,11,27,9,0,0);
 function tick(){let s=Math.max(0,Math.floor((T0-Date.now())/1000));const d=Math.floor(s/86400);s%=86400;const h=Math.floor(s/3600);s%=3600;const m=Math.floor(s/60);s%=60;
   [['d',d],['h',h],['m',m],['s',s]].forEach(([k,v])=>document.getElementById('cd-'+k).textContent=String(v).padStart(2,'0'))}
 tick();setInterval(tick,1000);
-document.getElementById('cal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Mariage de Naïmath & Niffat')+'&dates=20261227T090000Z/20261227T180000Z&details='+encodeURIComponent('9h : Fouroussiri (mariage religieux) · 12h : déjeuner sur l\'esplanade de la mosquée · 16h : Kounkoli au domicile familial')+'&location='+encodeURIComponent('Grande mosquée de la Riviera Attoban, Abidjan');
 
 /* ============ RSVP → Google Sheet ============ */
 const API=window.SCRIPT_URL;
 (function(){const g=document.getElementById('giftLink');if(!g)return;const u=(window.GIFT_URL||'').trim();
   if(u){g.href=u}else{g.removeAttribute('target');g.addEventListener('click',e=>{e.preventDefault();g.textContent='Bientôt disponible';setTimeout(()=>g.textContent='Si le cœur vous en dit',2200)})}})();
 const $i=id=>document.getElementById(id);
-/* ============ Trouver ma table ============ */
-function miniPlan(plan,tableId,seat){const PD=window.PlanDraw;if(!PD||!plan)return '';
-  const tables=plan.tables.filter(t=>t.x!==''&&t.x!=null);if(!tables.length)return '';
-  const b=PD.bounds(tables,plan.salle);if(!b)return '';const pad=40;
-  let s=PD.defs;
-  (plan.salle.strokes||[]).forEach(st=>{const d=PD.strokePath(st);if(d)s+=`<path d="${d}" fill="none" stroke="${st.c}" stroke-width="${st.w||4}" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/>`});
-  (plan.salle.decor||[]).forEach(dc=>{s+=`<g transform="translate(${dc.x} ${dc.y}) rotate(${dc.rot||0})" opacity=".8">${PD.decor(dc)}</g>`});
-  tables.forEach(t=>{const me=t.id===tableId;const g=PD.table(t,{hl:me,occ:me&&seat?new Map([[Number(seat),{state:'me'}]]):new Map()});
-    s+=`<g transform="translate(${t.x} ${t.y}) rotate(${t.rot||0})" opacity="${me?1:.4}">${g.svg}</g>`});
-  const t=tables.find(t=>t.id===tableId);if(t){const top=t.y-PD.dims(t).H/2-14;s+=`<g transform="translate(${t.x} ${top})"><g transform="scale(2)"><path d="M0 0 l-9 -14 a11 11 0 1 1 18 0z" fill="#c9a15c" stroke="#fff" stroke-width="2"/><circle cy="-21" r="4" fill="#fff"/></g></g>`;}
-  let vx=b.x-pad,vy=b.y-pad-30,vw=b.w+pad*2,vh=b.h+pad*2+30;
-  if(t&&vw>760){const cw=760,ch=Math.min(vh,700);vx=Math.max(vx,Math.min(vx+vw-cw,t.x-cw/2));vy=Math.max(vy,Math.min(vy+vh-ch,t.y-ch/2));vw=cw;vh=ch}
-  return `<div class="mini"><svg viewBox="${vx} ${vy} ${vw} ${vh}" role="img" aria-label="Plan de la salle">${s}</svg></div>`}
-$i('ff').addEventListener('submit',async e=>{e.preventDefault();const q=$i('fnom').value.trim(),out=$i('fres');
-  if(q.length<3){out.innerHTML='<p>Tapez au moins 3 lettres.</p>';return}out.innerHTML='<p>Recherche…</p>';
-  try{const j=await (await fetch(API+'?action=find&nom='+encodeURIComponent(q))).json();
-    if(!j.res||!j.res.length){out.innerHTML='<p>Aucun invité trouvé à ce nom. Essayez votre nom de famille.</p>';return}
-    out.innerHTML='';const one=j.res.length===1;j.res.forEach(x=>{const d=document.createElement('div');d.className='r';
-      const sp=document.createElement('span');sp.textContent=x.nom;d.appendChild(sp);
-      const b=document.createElement('b');b.textContent=x.table||'Plan de table bientôt dévoilé';d.appendChild(b);
-      if(x.table){const s2=document.createElement('span');s2.textContent='Chaise '+x.siege;d.appendChild(s2);
-        if(one&&j.plan){d.insertAdjacentHTML('beforeend',miniPlan(j.plan,x.tableId,x.siege))}
-        else if(j.plan){const btn=document.createElement('button');btn.type='button';btn.className='btn';btn.style.marginTop='10px';btn.textContent='Voir sur le plan';
-          btn.onclick=()=>{btn.remove();d.insertAdjacentHTML('beforeend',miniPlan(j.plan,x.tableId,x.siege))};d.appendChild(btn)}}
-      out.appendChild(d)})
-  }catch(err){out.innerHTML='<p>Recherche impossible pour le moment.</p>'}});
 
 /* ============ Carte : les prénoms tiennent toujours sur une seule ligne ============ */
 (function(){const rn=document.querySelector('.card .rn'),fit=rn&&rn.querySelector('.fit'),box=document.querySelector('.card-in');if(!fit)return;
