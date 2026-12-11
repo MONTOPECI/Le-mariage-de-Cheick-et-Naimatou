@@ -713,6 +713,12 @@ html,body{background:#f7f2e8 url(img/papier-ivoire.jpg) 0 0/640px repeat!importa
 #intro.through .dbg{opacity:0;transition:opacity 1.2s ease}
 #intro.gone.through{transition:opacity 1.5s cubic-bezier(.4,0,.6,1) .35s}
 @media (min-aspect-ratio:3/4){#intro.through .dvid{transform:translateX(-50%) scale(1.7)}#intro .dvid{transform-origin:50% 52%}}
+/* ===== Accueil : arche mauresque (outrepassée brisée, fleuron au sommet) ===== */
+.hero .arch{border-radius:0!important;box-shadow:none!important;aspect-ratio:3/4.1;
+  -webkit-mask:url(img/arche-mask.svg) 0 0/100% 100% no-repeat;mask:url(img/arche-mask.svg) 0 0/100% 100% no-repeat}
+.hero .arch::after{inset:0!important;border:0!important;border-radius:0!important;background:url(img/arche-filet.svg) 0 0/100% 100% no-repeat;z-index:2}
+.hero .arch img{object-position:50% 0%}
+.hero-media{filter:drop-shadow(0 18px 22px rgba(70,45,20,.28)) drop-shadow(0 2px 3px rgba(70,45,20,.18))}
 </style>
 </head>
 <body>
