@@ -694,6 +694,16 @@ html,body{background:#f7f2e8 url(img/papier-ivoire.jpg) 0 0/640px repeat!importa
 /* monogramme C&N */
 .rose{width:52px!important;height:52px!important;margin:-26px 0 0 -26px!important;padding:9px!important;box-sizing:border-box!important}
 .brand img{height:46px}
+/* ===== OUVERTURE : vidéo des portes (remplace les portes dessinées) ===== */
+#intro .dbg{position:absolute;inset:-60px;background:#6b5338 url(media/ouverture-portes.jpg) center/cover;filter:blur(28px) brightness(.85)}
+#intro .dvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:1;background:#6b5338}
+@media (min-aspect-ratio:3/4){#intro .dvid{left:50%;width:auto;height:100%;aspect-ratio:464/832;transform:translateX(-50%);box-shadow:0 0 70px rgba(40,25,10,.45)}}
+#intro .dtop,#intro .hint,#intro #skip{z-index:3}
+#intro .dtop{color:#fbf3e2;text-shadow:0 1px 3px rgba(40,22,8,.75),0 0 18px rgba(40,22,8,.55)}
+#intro .hint{color:#fbf3e2;text-shadow:0 1px 3px rgba(40,22,8,.75),0 0 14px rgba(40,22,8,.5)}
+#intro .hint svg{stroke:#fbf3e2}
+#intro #skip{background:rgba(30,18,8,.35);color:#fbf3e2}
+#intro.open{cursor:default}
 </style>
 </head>
 <body>
@@ -702,42 +712,8 @@ html,body{background:#f7f2e8 url(img/papier-ivoire.jpg) 0 0/640px repeat!importa
 <!-- ================= OUVERTURE ================= -->
 <div id="intro" role="button" aria-label="Ouvrir l'invitation" tabindex="0">
   <div class="dtop"><span>Mariage</span><b>Cheick <span class="ampg" role="img" aria-label="et"></span> Naïmatou</b></div>
-  <div class="portal">
-    <svg class="pframe" viewBox="0 0 360 520" aria-hidden="true"><defs><pattern id="stf" width="22" height="22" patternUnits="userSpaceOnUse"><g fill="none" stroke="var(--dr-gold)" stroke-width=".9"><rect x="6" y="6" width="10" height="10"/><rect x="6" y="6" width="10" height="10" transform="rotate(45 11 11)"/><circle cx="11" cy="11" r="1.6" fill="var(--dr-gold)" stroke="none"/><path d="M0 0l3 3M22 0l-3 3M0 22l3-3M22 22l-3-3" /></g></pattern><radialGradient id="lux" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="#fffaf0"/><stop offset=".6" stop-color="#f6e7c6"/><stop offset="1" stop-color="#e5cf9f"/></radialGradient></defs>
-      <path d="M6 520V246C6 150 80 84 180 44C280 84 354 150 354 246V520ZM30 520V250C30 170 92 112 180 78C268 112 330 170 330 250V520Z" fill-rule="evenodd" fill="var(--dr-wood)"/>
-      <path d="M6 520V246C6 150 80 84 180 44C280 84 354 150 354 246V520ZM30 520V250C30 170 92 112 180 78C268 112 330 170 330 250V520Z" fill-rule="evenodd" fill="url(#stf)" stroke="var(--dr-gold)" stroke-width="1.4"/>
-      <path d="M16 520V248C16 160 86 98 180 60C274 98 344 160 344 248V520" fill="none" stroke="var(--dr-gold)" stroke-width=".8" opacity=".7"/>
-      <path d="M30 520V250C30 170 92 112 180 78C268 112 330 170 330 250V520Z" fill="url(#lux)"/>
-      <path d="M180 30l6 8-6 8-6-8z" fill="var(--dr-gold)"/>
-    </svg>
-    <div class="leaves"><div class="leaf l"><svg viewBox="0 0 150 460" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="stl" width="22" height="22" patternUnits="userSpaceOnUse"><g fill="none" stroke="var(--dr-gold)" stroke-width=".9"><rect x="6" y="6" width="10" height="10"/><rect x="6" y="6" width="10" height="10" transform="rotate(45 11 11)"/><circle cx="11" cy="11" r="1.6" fill="var(--dr-gold)" stroke="none"/><path d="M0 0l3 3M22 0l-3 3M0 22l3-3M22 22l-3-3" /></g></pattern><linearGradient id="wdl" x1="0" x2="1"><stop offset="0" stop-color="var(--dr-wood2)"/><stop offset=".55" stop-color="var(--dr-wood)"/><stop offset="1" stop-color="var(--dr-wood2)"/></linearGradient></defs>
-<g>
-<path d="M0 460V190C0 110 62 52 150 18V460Z" fill="url(#wdl)" stroke="var(--dr-line)" stroke-width="1"/>
-<path d="M10 450V194C10 121 66 67 140 35V450Z" fill="none" stroke="var(--dr-gold)" stroke-width="1.2"/>
-<path d="M24 250V198C24 142 70 100 128 74V250Z" fill="url(#stl)" stroke="var(--dr-gold)" stroke-width="1.4"/>
-<rect x="24" y="266" width="104" height="26" fill="none" stroke="var(--dr-gold)" stroke-width="1.2"/>
-<path d="M36 279h80M44 272l7 7-7 7-7-7zM76 272l7 7-7 7-7-7zM108 272l7 7-7 7-7-7z" fill="none" stroke="var(--dr-gold)" stroke-width=".9"/>
-<rect x="24" y="306" width="104" height="130" fill="url(#stl)" stroke="var(--dr-gold)" stroke-width="1.4"/>
-<path d="M76 336l28 35-28 35-28-35z" fill="var(--dr-wood)" stroke="var(--dr-gold)" stroke-width="1.2"/><circle cx="76" cy="371" r="7" fill="none" stroke="var(--dr-gold)" stroke-width="1.1"/>
-<g fill="var(--dr-gold)"><circle cx="5" cy="230" r="1.8"/><circle cx="5" cy="300" r="1.8"/><circle cx="5" cy="370" r="1.8"/><circle cx="5" cy="440" r="1.8"/></g>
-<rect x="132" y="250" width="10" height="44" rx="5" fill="var(--dr-gold)" opacity=".85"/><circle cx="137" cy="300" r="9" fill="none" stroke="var(--dr-gold)" stroke-width="2.2"/>
-<path d="M150 18V460" stroke="var(--dr-line)" stroke-width="1.6"/>
-</g></svg></div><div class="leaf r"><svg viewBox="0 0 150 460" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="str" width="22" height="22" patternUnits="userSpaceOnUse"><g fill="none" stroke="var(--dr-gold)" stroke-width=".9"><rect x="6" y="6" width="10" height="10"/><rect x="6" y="6" width="10" height="10" transform="rotate(45 11 11)"/><circle cx="11" cy="11" r="1.6" fill="var(--dr-gold)" stroke="none"/><path d="M0 0l3 3M22 0l-3 3M0 22l3-3M22 22l-3-3" /></g></pattern><linearGradient id="wdr" x1="0" x2="1"><stop offset="0" stop-color="var(--dr-wood2)"/><stop offset=".55" stop-color="var(--dr-wood)"/><stop offset="1" stop-color="var(--dr-wood2)"/></linearGradient></defs>
-<g transform="translate(150 0) scale(-1 1)">
-<path d="M0 460V190C0 110 62 52 150 18V460Z" fill="url(#wdr)" stroke="var(--dr-line)" stroke-width="1"/>
-<path d="M10 450V194C10 121 66 67 140 35V450Z" fill="none" stroke="var(--dr-gold)" stroke-width="1.2"/>
-<path d="M24 250V198C24 142 70 100 128 74V250Z" fill="url(#str)" stroke="var(--dr-gold)" stroke-width="1.4"/>
-<rect x="24" y="266" width="104" height="26" fill="none" stroke="var(--dr-gold)" stroke-width="1.2"/>
-<path d="M36 279h80M44 272l7 7-7 7-7-7zM76 272l7 7-7 7-7-7zM108 272l7 7-7 7-7-7z" fill="none" stroke="var(--dr-gold)" stroke-width=".9"/>
-<rect x="24" y="306" width="104" height="130" fill="url(#str)" stroke="var(--dr-gold)" stroke-width="1.4"/>
-<path d="M76 336l28 35-28 35-28-35z" fill="var(--dr-wood)" stroke="var(--dr-gold)" stroke-width="1.2"/><circle cx="76" cy="371" r="7" fill="none" stroke="var(--dr-gold)" stroke-width="1.1"/>
-<g fill="var(--dr-gold)"><circle cx="5" cy="230" r="1.8"/><circle cx="5" cy="300" r="1.8"/><circle cx="5" cy="370" r="1.8"/><circle cx="5" cy="440" r="1.8"/></g>
-<rect x="132" y="250" width="10" height="44" rx="5" fill="var(--dr-gold)" opacity=".85"/><circle cx="137" cy="300" r="9" fill="none" stroke="var(--dr-gold)" stroke-width="2.2"/>
-<path d="M150 18V460" stroke="var(--dr-line)" stroke-width="1.6"/>
-</g></svg></div></div>
-    <div class="seal" aria-hidden="true"><img src="img/cn-logo.png" alt=""></div>
-  </div>
-  <div class="dbot">27 · 12 · 2026</div>
+  <div class="dbg" aria-hidden="true"></div>
+  <video class="dvid" src="media/ouverture-portes.mp4" poster="media/ouverture-portes.jpg" muted playsinline preload="auto" aria-hidden="true"></video>
   <div class="hint">Touchez pour ouvrir<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4"/></svg></div>
   <button id="skip">Passer</button>
 </div>
@@ -997,14 +973,18 @@ document.getElementById('music').onclick=function(){if(!ac)audio();playing?bgmOf
 /* ============ Scénario d'ouverture : vidéo, puis transition vers le site ============ */
 const intro=document.getElementById('intro');
 document.body.classList.add('locked','pre');
-let opened=false,ended=false;
+let opened=false,ended=false;const dvid=intro.querySelector('.dvid');
 function enterSite(ok){
   if(ended)return;ended=true;
   intro.classList.add('gone');document.body.classList.remove('locked','pre');if(ok)startMusic();setTimeout(()=>intro.remove(),1300)}
 function openInv(){
   if(opened)return;opened=true;const ok=audio();
-  intro.classList.add('open'); // les deux battants s'ouvrent, puis on entre dans la lumière
-  setTimeout(()=>enterSite(ok),reduce?400:3300)}
+  intro.classList.add('open'); // vidéo : les portes s'ouvrent, puis on entre sur l'accueil
+  if(reduce||!dvid){setTimeout(()=>enterSite(ok),400);return}
+  const go=()=>enterSite(ok);
+  dvid.addEventListener('ended',go,{once:true});dvid.addEventListener('error',go,{once:true});
+  setTimeout(go,6000); // sécurité si la vidéo ne se lance pas
+  dvid.currentTime=0;const pr=dvid.play();if(pr&&pr.catch)pr.catch(go)}
 intro.addEventListener('click',e=>{if(e.target.closest('#skip'))return;openInv()});
 intro.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openInv()}});
 document.getElementById('skip').onclick=e=>{e.stopPropagation();opened=true;enterSite(audio())};
