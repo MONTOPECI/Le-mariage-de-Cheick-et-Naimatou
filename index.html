@@ -790,6 +790,11 @@ html .cdown .cd-title{white-space:nowrap;font-size:clamp(38px,11vw,80px)!importa
 #lieu .stop p{text-align:center}
 #lieu .wrap.paper::after{content:"";position:absolute;left:10px;right:10px;top:15px;height:calc(var(--ah) - 15px);pointer-events:none;
   background:url(img/carte-arche-filet.svg) 0 0/100% 100% no-repeat}
+/* accueil : ombre du cadre douce, sans bord net (remplace le drop-shadow) */
+.hero-media{filter:none!important}
+.arch-wrap{isolation:isolate}
+.arch-wrap::after{content:"";position:absolute;z-index:-1;left:-6%;right:-6%;top:6%;bottom:-9%;pointer-events:none;
+  background:radial-gradient(ellipse 50% 50% at 50% 55%,rgba(70,45,20,.32) 0,rgba(70,45,20,.18) 45%,rgba(70,45,20,.07) 72%,rgba(70,45,20,0) 100%)}
 </style>
 </head>
 <body>
