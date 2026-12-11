@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Cheick & Naïmatou se marient le dimanche 27 décembre 2026 à la grande mosquée de la Riviera Attoban, Abidjan.">
 <style>
-@font-face{font-family:"Brown Sugar";src:local("Brown Sugar"),local("BrownSugar"),url(fonts/brown-sugar.woff) format("woff");font-display:swap}@font-face{font-family:"Parfumerie Script";src:local("Parfumerie Script"),local("ParfumerieScript"),url(fonts/parfumerie-script.woff2) format("woff2");font-display:swap}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}
+@font-face{font-family:"Brown Sugar";src:local("Brown Sugar"),local("BrownSugar"),url(fonts/brown-sugar.woff) format("woff");font-display:swap}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}
 /* histoire : citation */
 .story .quote{font-family:var(--didone);font-style:italic;font-size:clamp(22px,5.6vw,30px);line-height:1.3;color:var(--espresso);margin:6px 0 14px}
 .story .ph img[src*="bisou"],.story .ph img[src*="studio"]{transform:none}
@@ -76,7 +76,7 @@ body.pre .topnav{opacity:0}
 <style>
 /* Layout : vidéo d'ouverture de l'enveloppe → lumière crème et monogramme → faire-part éditorial sur fond crème en dégradé, compte à rebours sur photo, parcours du jour J avec une rose */
 :root{
-  --calli:"Parfumerie Script","Pinyon Script",cursive; --lejour:"Brown Sugar","Playfair Display",Georgia,serif;
+  --calli:"Pinyon Script",cursive; --lejour:"Brown Sugar","Playfair Display",Georgia,serif;
   --white:#fdfbf6; --ivory:#f4efe4; --sand:#ece3c9; --champagne:#cdb689; --caramel:#a8883f; --brown:#866628; --espresso:#3e4a3a; --sage:#5f7a5c; --sage-d:#4e6650; --taupe:#c4a868; --gold:#c2a35f;
   --script:"Brown Sugar","Playfair Display",Georgia,"Times New Roman",serif;
   --didone:"Brown Sugar","Playfair Display",Georgia,"Times New Roman",serif; --blush:#c9ad6a;
@@ -680,6 +680,8 @@ html #intro{background:var(--dr-wall) url(img/papier-vert.jpg) 0 0/420px repeat!
 #intro.open .portal{transform:translate(-50%,-46%) scale(1.9)}
 #intro.open .dtop,#intro.open .dbot,#intro.open .hint,#intro.open #skip{opacity:0!important;pointer-events:none;animation:none!important}
 @media (prefers-reduced-motion:reduce){#intro .leaf,#intro .portal{transition-duration:.01s}}
+/* prénoms en Pinyon Script */
+.hero h1.names .s{font-family:var(--calli)!important;font-weight:400!important;font-style:normal!important}
 /* monogramme C&N */
 .rose{width:52px!important;height:52px!important;margin:-26px 0 0 -26px!important;padding:9px!important;box-sizing:border-box!important}
 .brand img{height:46px}
