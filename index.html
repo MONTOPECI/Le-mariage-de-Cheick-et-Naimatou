@@ -795,6 +795,8 @@ html .cdown .cd-title{white-space:nowrap;font-size:clamp(38px,11vw,80px)!importa
 .arch-wrap{isolation:isolate}
 .arch-wrap::after{content:"";position:absolute;z-index:-1;left:-6%;right:-6%;top:6%;bottom:-9%;pointer-events:none;
   background:radial-gradient(ellipse 50% 50% at 50% 55%,rgba(70,45,20,.32) 0,rgba(70,45,20,.18) 45%,rgba(70,45,20,.07) 72%,rgba(70,45,20,0) 100%)}
+/* bas de page : date dans la police du mariage, comme sur l'accueil */
+.fin-date{font-family:var(--lejour)!important;font-weight:400!important;font-size:clamp(20px,5.6vw,26px)!important;letter-spacing:.16em!important;color:#866628!important}
 </style>
 </head>
 <body>
@@ -918,7 +920,7 @@ html .cdown .cd-title{white-space:nowrap;font-size:clamp(38px,11vw,80px)!importa
   <footer class="fin">
     <img class="fin-logo" src="img/cn-logo.png" alt="Logo du mariage de Naïmath et Niffat" width="868" height="902" loading="lazy">
     <div class="fin-names">Naïmath <span class="ampg" role="img" aria-label="et"></span> Niffat</div>
-    <div class="label" style="margin-top:12px">27 · 12 · 2026</div>
+    <div class="label fin-date" style="margin-top:12px">27 · 12 · 2026</div>
     <div class="label" style="margin-top:6px">Riviera Attoban · Abidjan</div>
   </footer>
 </main>
