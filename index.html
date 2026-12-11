@@ -759,7 +759,7 @@ html .cdown .cd small{color:rgba(237,222,186,.9)}
 <canvas id="fx" aria-hidden="true"></canvas>
 
 <!-- ================= SITE ================= -->
-<nav class="topnav" id="topnav"><a class="brand" href="#top" aria-label="Accueil"><img src="img/cn-logo.png" alt="" width="892" height="918"></a><div class="links"><a href="#lieu">Lieu</a><a href="#jourj">Programme</a><a href="#rsvp">Réponse</a></div></nav>
+<nav class="topnav" id="topnav"><a class="brand" href="#top" aria-label="Accueil"><img src="img/cn-logo.png" alt="" width="892" height="918"></a><div class="links"><a href="#lieu">Lieu</a><a href="#jourj">Programme</a><a href="#matable">Ma table</a></div></nav>
 <main id="top">
   <header class="hero">
     <div class="hero-media">
@@ -771,7 +771,7 @@ html .cdown .cd small{color:rgba(237,222,186,.9)}
     <h1 class="names"><span class="fitl"><span class="s">Cheick</span> <span class="amp"><span class="ampg" role="img" aria-label="et"></span></span> <span class="s">Naïmatou</span></span></h1>
     <div class="date">27 · 12 · 2026</div>
     <div class="place"><svg viewBox="0 0 16 20" aria-hidden="true"><path d="M8 19s6-6.2 6-11A6 6 0 0 0 2 8c0 4.8 6 11 6 11z"/><circle cx="8" cy="8" r="2.2"/></svg>Riviera Attoban · Abidjan</div>
-    <div class="btns"><a class="btn solid" href="#rsvp">Je réponds</a><a class="btn" id="cal" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg>Agenda</a></div>
+    <div class="btns"><a class="btn solid" id="cal" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg>Agenda</a></div>
     </div>
   </header>
 
@@ -844,61 +844,9 @@ html .cdown .cd small{color:rgba(237,222,186,.9)}
     </div>
   </section>
 
-  <section>
-    <div class="wrap paper">
-      <div class="chap label">Chapitre IV</div>
-      <h2><span class="s">Questions</span></h2>
-      <div class="faq">
-        <details><summary>Les enfants sont-ils invités ?</summary><p>Votre invitation indique le nom de chaque invité attendu. En cas de doute, demandez aux mariés.</p></details>
-        <details><summary>Que leur offrir ?</summary><p>Votre présence est notre plus beau cadeau. Pour celles et ceux qui le souhaitent, un petit espace est prévu <a href="#cadeau">juste ici</a>.</p></details>
-      </div>
-    </div>
-  </section>
-
-  <section id="cadeau" class="gift-s">
-    <div class="wrap"><div class="gift">
-      <svg class="g-ic" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21s-9-5.6-9-12A5 5 0 0 1 12 6a5 5 0 0 1 9 3c0 6.4-9 12-9 12z"/></svg>
-      <p class="g-t">Votre présence est notre plus beau cadeau.</p>
-      <p>Pour ceux qui souhaitent nous gâter davantage, nous avons prévu un petit espace à cet effet.</p>
-      <p class="g-l"><a id="giftLink" href="#" target="_blank" rel="noopener">Si le cœur vous en dit</a></p>
-      <p class="g-sig">Cheick <span class="ampg" role="img" aria-label="et"></span> Naïmatou</p>
-    </div></div>
-  </section>
-
-  <section class="dark" id="rsvp">
-    <div class="wrap"><div class="rframe"><svg class="co tl" viewBox="0 0 60 60" aria-hidden="true"><path d="M2 58V20C2 10 10 2 20 2h38" fill="none" stroke="currentColor" stroke-width=".9"/><path d="M8 58V24c0-9 7-16 16-16h34" fill="none" stroke="currentColor" stroke-width=".5" opacity=".7"/><path d="M14 30c4-8 10-12 18-14-6 5-10 10-12 17-2-1-4-2-6-3z" fill="currentColor" opacity=".8"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg><svg class="co tr" viewBox="0 0 60 60" aria-hidden="true"><path d="M2 58V20C2 10 10 2 20 2h38" fill="none" stroke="currentColor" stroke-width=".9"/><path d="M8 58V24c0-9 7-16 16-16h34" fill="none" stroke="currentColor" stroke-width=".5" opacity=".7"/><path d="M14 30c4-8 10-12 18-14-6 5-10 10-12 17-2-1-4-2-6-3z" fill="currentColor" opacity=".8"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg><svg class="co bl" viewBox="0 0 60 60" aria-hidden="true"><path d="M2 58V20C2 10 10 2 20 2h38" fill="none" stroke="currentColor" stroke-width=".9"/><path d="M8 58V24c0-9 7-16 16-16h34" fill="none" stroke="currentColor" stroke-width=".5" opacity=".7"/><path d="M14 30c4-8 10-12 18-14-6 5-10 10-12 17-2-1-4-2-6-3z" fill="currentColor" opacity=".8"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg><svg class="co br" viewBox="0 0 60 60" aria-hidden="true"><path d="M2 58V20C2 10 10 2 20 2h38" fill="none" stroke="currentColor" stroke-width=".9"/><path d="M8 58V24c0-9 7-16 16-16h34" fill="none" stroke="currentColor" stroke-width=".5" opacity=".7"/><path d="M14 30c4-8 10-12 18-14-6 5-10 10-12 17-2-1-4-2-6-3z" fill="currentColor" opacity=".8"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg><div class="rmono"><img src="img/cn-logo-creme.png" alt="" width="892" height="918"></div>
-      <div class="chap label">Chapitre V</div>
-      <h2><span class="s">On compte sur vous</span></h2>
-      <p style="color:var(--sand)">Merci de nous répondre au plus vite</p>
-      <form id="f" class="f">
-        <div><label for="nom">Nom et prénom</label><input type="text" id="nom" required placeholder="Ex. Camille Martin" autocomplete="name"></div>
-        <div><span class="lab">Serez-vous des nôtres ?</span>
-          <div class="choice">
-            <label><input type="radio" name="p" id="p-oui" value="oui" checked> Avec joie</label>
-            <label><input type="radio" name="p" id="p-non" value="non"> À regret, non</label>
-          </div></div>
-        <div class="if-oui"><label for="nb">Nombre de personnes (vous compris)</label><select id="nb"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
-        <div class="if-oui" id="others"></div>
-        <div class="if-oui"><span class="lab">Serez-vous présent(s) au déjeuner ?</span>
-          <div class="choice">
-            <label><input type="radio" name="d" id="d-oui" value="oui" checked> Avec plaisir</label>
-            <label><input type="radio" name="d" id="d-non" value="non"> Non, merci</label>
-          </div></div>
-        <div class="if-oui"><label for="allerg">Allergies ou régime alimentaire</label><input type="text" id="allerg" placeholder="Facultatif"></div>
-        <div><label for="msg">Un mot pour les mariés</label><textarea id="msg" placeholder="Facultatif"></textarea></div>
-        <button class="send" type="submit" id="sendBtn">Envoyer ma réponse</button>
-        <div class="ferr" id="ferr" role="alert"></div>
-      </form>
-      <div class="done" id="done" hidden>
-        <p class="thanks">Merci&nbsp;!</p>
-        <p id="doneTxt">Votre réponse est bien enregistrée.</p>
-      </div>
-    </div></div>
-  </section>
-
   <section id="matable">
     <div class="wrap paper">
-      <div class="chap label">Chapitre VI</div>
+      <div class="chap label">Chapitre IV</div>
       <h2><span class="s">Trouver ma table</span></h2>
       <p>Tapez votre nom pour découvrir votre table et votre place.</p>
       <form id="ff" class="find"><input type="text" id="fnom" placeholder="Votre nom" aria-label="Votre nom" required><button class="btn solid" type="submit">Chercher</button></form>
@@ -1054,21 +1002,6 @@ const API=window.SCRIPT_URL;
 (function(){const g=document.getElementById('giftLink');if(!g)return;const u=(window.GIFT_URL||'').trim();
   if(u){g.href=u}else{g.removeAttribute('target');g.addEventListener('click',e=>{e.preventDefault();g.textContent='Bientôt disponible';setTimeout(()=>g.textContent='Si le cœur vous en dit',2200)})}})();
 const $i=id=>document.getElementById(id);
-function syncForm(){const oui=$i('p-oui').checked;document.querySelectorAll('.if-oui').forEach(el=>el.hidden=!oui);
-  const n=Number($i('nb').value),box=$i('others'),cur=[...box.querySelectorAll('input')].map(i=>i.value);let h='';
-  for(let k=2;k<=n;k++)h+=`<div><label for="o${k}">Personne ${k} : nom et prénom</label><input type="text" id="o${k}" required value="${(cur[k-2]||'').replace(/"/g,'&quot;')}"></div>`;
-  box.innerHTML=h;box.style.display=n>1?'grid':'none';box.style.gap='20px'}
-['p-oui','p-non','nb'].forEach(id=>$i(id).addEventListener('change',syncForm));syncForm();
-$i('f').addEventListener('submit',async e=>{e.preventDefault();const btn=$i('sendBtn');$i('ferr').textContent='';
-  const v=id=>($i(id)?.value||'').trim(),oui=$i('p-oui').checked,n=Number(v('nb'));
-  const personnes=oui?[v('nom'),...Array.from({length:n-1},(_,k)=>v('o'+(k+2)))]:[];
-  btn.disabled=true;btn.textContent='Envoi…';
-  try{const r=await fetch(API,{method:'POST',body:JSON.stringify({action:'rsvp',nom:v('nom'),presence:oui?'oui':'non',diner:oui?($i('d-oui').checked?'oui':'non'):'',personnes,allergies:oui?v('allerg'):'',chanson:oui?v('song'):'',message:v('msg')})});
-    const j=await r.json();if(!j.ok)throw new Error(j.error);
-    $i('f').hidden=true;$i('done').hidden=false;$i('doneTxt').textContent=oui?'Votre réponse est bien enregistrée. Nous avons hâte de vous voir le 27 décembre !':'Votre réponse est bien enregistrée. Vous nous manquerez.';
-    const rr=$i('done').getBoundingClientRect();celebrate(rr.left+rr.width/2,rr.top+20);
-  }catch(err){$i('ferr').textContent="L'envoi n'a pas fonctionné. Vérifiez votre connexion et réessayez.";}
-  finally{btn.disabled=false;btn.textContent='Envoyer ma réponse'}});
 /* ============ Trouver ma table ============ */
 function miniPlan(plan,tableId,seat){const PD=window.PlanDraw;if(!PD||!plan)return '';
   const tables=plan.tables.filter(t=>t.x!==''&&t.x!=null);if(!tables.length)return '';
