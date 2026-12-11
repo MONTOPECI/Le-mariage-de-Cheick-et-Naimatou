@@ -755,6 +755,12 @@ html .cdown .cd small{font-family:var(--lejour)!important;letter-spacing:.22em;f
 /* dates du programme en Montserrat, plus lisibles */
 #jourj .jj-sub{font-family:var(--sans)!important;font-weight:500;letter-spacing:.2em;font-size:clamp(11.5px,3.2vw,14px)}
 .step .tm small{font-family:var(--sans)!important;font-weight:500;font-size:11.5px!important;letter-spacing:.18em!important;opacity:1!important;color:#ede3c8}
+/* carte « Le grand jour » : cadre en or (effet métal) */
+.cd-card{--or:linear-gradient(125deg,#7d5d22 0%,#c9a24e 12%,#f6e2a2 22%,#b88c3a 34%,#8a6726 44%,#e7c978 56%,#fff3c8 63%,#c39a46 72%,#8d6a28 84%,#d9b866 94%,#a07a32 100%)}
+.cd-card::before,.cd-card::after{border:0!important;background:var(--or);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.cd-card::before{inset:10px;padding:2.5px;filter:drop-shadow(0 1px 1px rgba(30,25,10,.45))}
+.cd-card::after{inset:17px;padding:1px;opacity:.9}
+html .cdown .cd{border:1.5px solid transparent!important;background:linear-gradient(#64755d,#5c6d55) padding-box,var(--or) border-box!important}
 </style>
 </head>
 <body>
