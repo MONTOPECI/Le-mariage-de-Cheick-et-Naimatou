@@ -1,5 +1,5 @@
 /**
- * API du mariage de Jean-Louis & Prunelle — version 2
+ * API du mariage de Cheick & Naimatou — version 2
  * — enregistre les réponses des invités (RSVP)
  * — gère le plan de table et le plan de la salle de l'Espace mariés
  * — permet aux invités de retrouver leur table sur le plan
@@ -8,7 +8,7 @@
  * puis Déployer > Gérer les déploiements > crayon > Version : Nouvelle version > Déployer.
  */
 
-const ADMIN_CODE = 'JP2027'; // ← votre code secret de l'Espace mariés
+const ADMIN_CODE = 'CN2026'; // ← votre code secret de l'Espace mariés
 
 const SS = SpreadsheetApp.getActiveSpreadsheet();
 const HEADERS = {
