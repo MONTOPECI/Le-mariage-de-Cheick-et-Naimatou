@@ -761,19 +761,6 @@ html .cdown .cd small{font-family:var(--lejour)!important;letter-spacing:.22em;f
 .cd-card::before{inset:10px;padding:2.5px;filter:drop-shadow(0 1px 1px rgba(30,25,10,.45))}
 .cd-card::after{inset:17px;padding:1px;opacity:.9}
 html .cdown .cd{border:1.5px solid transparent!important;background:linear-gradient(#64755d,#5c6d55) padding-box,var(--or) border-box!important}
-/* cadre or gaufré : la dorure ressort en relief sur le papier */
-.cd-card::before{inset:10px;padding:4px;
-  background:linear-gradient(180deg,rgba(255,250,225,.55),rgba(255,250,225,0) 35%,rgba(0,0,0,0) 65%,rgba(40,25,5,.35)),var(--or);
-  filter:drop-shadow(-.7px -.7px 0 rgba(255,246,214,.55)) drop-shadow(1.2px 1.6px 1.2px rgba(18,24,12,.6)) drop-shadow(0 0 3px rgba(18,24,12,.25))}
-.cd-card::after{inset:19px;padding:1.6px;opacity:1;
-  filter:drop-shadow(-.5px -.5px 0 rgba(255,246,214,.5)) drop-shadow(.8px 1px .8px rgba(18,24,12,.55))}
-html .cdown .cd{border-width:2px!important;box-shadow:-1px -1px 0 rgba(255,246,214,.28),1.5px 2px 3px rgba(18,24,12,.5),inset 1px 1px 2px rgba(18,24,12,.35),inset -1px -1px 1px rgba(255,246,214,.15)}
-/* cadre gaufré (SVG avec éclairage en relief) */
-.cd-card::before,.cd-card::after{display:none!important}
-.cd-card .cd-frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:0}
-.cd-card>*:not(.cd-frame){position:relative;z-index:1}
-.cd-card{padding-left:clamp(32px,7.5vw,60px)!important;padding-right:clamp(32px,7.5vw,60px)!important}
-html .cdown .countdown{gap:clamp(6px,2vw,16px)!important}
 html .cdown .cd-title{white-space:nowrap;font-size:clamp(38px,11vw,80px)!important}
 </style>
 </head>
@@ -811,24 +798,6 @@ html .cdown .cd-title{white-space:nowrap;font-size:clamp(38px,11vw,80px)!importa
 
   <section class="cdown" id="compte">
     <div class="cd-card">
-      <svg class="cd-frame" aria-hidden="true"><defs>
-        <linearGradient id="orG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a6526"/><stop offset=".14" stop-color="#d4ad57"/><stop offset=".26" stop-color="#f3dc98"/><stop offset=".38" stop-color="#b48838"/><stop offset=".5" stop-color="#e2c171"/><stop offset=".6" stop-color="#fbedb9"/><stop offset=".72" stop-color="#bf9442"/><stop offset=".86" stop-color="#e5c77a"/><stop offset="1" stop-color="#94702c"/></linearGradient>
-        <filter id="gaufre" x="-2%" y="-2%" width="104%" height="104%">
-          <feGaussianBlur in="SourceAlpha" stdDeviation="1.1" result="b"/>
-          <feSpecularLighting in="b" surfaceScale="4" specularConstant="1.2" specularExponent="18" lighting-color="#fff7dc" result="s"><feDistantLight azimuth="225" elevation="38"/></feSpecularLighting>
-          <feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/>
-          <feDiffuseLighting in="b" surfaceScale="4" diffuseConstant="1" lighting-color="#ffffff" result="d"><feDistantLight azimuth="225" elevation="50"/></feDiffuseLighting>
-          <feComposite in="d" in2="SourceAlpha" operator="in" result="d2"/>
-          <feComposite in="SourceGraphic" in2="d2" operator="arithmetic" k1=".5" k2=".58" k3="0" k4="0" result="sh"/>
-          <feComposite in="sh" in2="s2" operator="arithmetic" k1="0" k2="1" k3=".85" k4="0" result="lit"/>
-          <feGaussianBlur in="SourceAlpha" stdDeviation="1.6" result="sb"/><feOffset in="sb" dx="1.4" dy="1.8" result="so"/>
-          <feComponentTransfer in="so" result="sd"><feFuncA type="linear" slope=".55"/></feComponentTransfer>
-          <feOffset in="SourceAlpha" dx="-.8" dy="-.8" result="hl"/><feComponentTransfer in="hl" result="hl2"><feFuncA type="linear" slope=".25"/></feComponentTransfer>
-          <feFlood flood-color="#fff8e0"/><feComposite in2="hl2" operator="in" result="hl3"/>
-          <feFlood flood-color="#141a0e"/><feComposite in2="sd" operator="in" result="sd2"/>
-          <feMerge><feMergeNode in="sd2"/><feMergeNode in="hl3"/><feMergeNode in="lit"/></feMerge>
-        </filter></defs>
-        <g filter="url(#gaufre)" fill="none" stroke="url(#orG)"><rect class="f1" stroke-width="4.5"/><rect class="f2" stroke-width="1.8"/></g></svg>
       <h2 class="cd-title">Le grand jour</h2>
       <img class="cd-logo" src="img/cn-logo-creme.png" alt="" aria-hidden="true" width="868" height="902" loading="lazy">
       <p class="cd-txt">Par la grâce d'Allah, deux chemins ne font plus qu'un.<br>Avec la bénédiction de nos familles, nous scellons notre union le 27&nbsp;décembre&nbsp;2026, et nous serions heureux de vivre ce jour béni à&nbsp;vos&nbsp;côtés.</p>
@@ -1063,12 +1032,6 @@ const $i=id=>document.getElementById(id);
   function size(){h.style.fontSize='';const cs=getComputedStyle(h.parentElement);const avail=h.parentElement.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-16;const fs=parseFloat(getComputedStyle(h).fontSize),w=f.getBoundingClientRect().width;
     if(w>avail&&w>0)h.style.fontSize=(fs*avail/w*.97).toFixed(2)+'px'}
   size();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(size);addEventListener('resize',size);})();
-/* cadre gaufré de la carte « Le grand jour » : suit la taille de la carte */
-(function(){const c=document.querySelector('.cd-card'),f=c&&c.querySelector('.cd-frame');if(!f)return;
-  const r1=f.querySelector('.f1'),r2=f.querySelector('.f2');
-  const set=(r,i)=>{const w=c.clientWidth,h=c.clientHeight;r.setAttribute('x',i);r.setAttribute('y',i);r.setAttribute('width',Math.max(0,w-2*i));r.setAttribute('height',Math.max(0,h-2*i))};
-  const fit=()=>{set(r1,12.5);set(r2,20)};fit();
-  if(window.ResizeObserver)new ResizeObserver(fit).observe(c);else addEventListener('resize',fit)})();
 </script>
 
 </body>
