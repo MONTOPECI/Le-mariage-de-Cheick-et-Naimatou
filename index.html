@@ -70,7 +70,7 @@ body.pre .topnav{opacity:0}
 <title>Cheick & Naïmatou</title>
 <meta name="claude:search" content="Invitation de mariage en ligne avec une ouverture animée de portes orientales en arc. Le visiteur touche les portes pour les ouvrir, puis découvre le programme, les lieux, le code couleur et un formulaire de réponse. Tons vert sauge, ivoire et doré.">
 <link rel="preload" as="image" href="img/cn-logo.png">
-<link rel="preload" as="image" href="img/fond-ivoire.jpg">
+<link rel="preload" as="image" href="img/papier-ivoire.jpg">
 <link rel="preload" as="image" href="img/carton.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@300;400;500;600&display=swap">
@@ -656,7 +656,7 @@ section:not(.dark) h2 .s{color:#5f7058;font-size:clamp(44px,12vw,66px);line-heig
 
 /* ===== OUVERTURE : portes orientales (couleurs dans --dr-*) ===== */
 #intro{--dr-wall:#f3ede0;--dr-wood:#f8f3e8;--dr-wood2:#e6dcc4;--dr-gold:#b8975a;--dr-line:#a88a4a;--dr-ink:#5f7058}
-html #intro{background:var(--dr-wall) url(img/fond-ivoire.jpg) center/cover no-repeat!important;perspective:none}
+html #intro{background:var(--dr-wall) url(img/papier-ivoire.jpg) 0 0/640px repeat!important;perspective:none}
 #intro #skip{background:rgba(95,112,88,.12);color:#5f7058}
 #intro .portal{filter:drop-shadow(0 14px 26px rgba(95,80,50,.28)) drop-shadow(0 2px 4px rgba(95,80,50,.2))!important}
 #intro .dtop,#intro .dbot{text-shadow:0 0 12px #f6f1e7,0 0 4px #f6f1e7}
@@ -683,6 +683,9 @@ html #intro{background:var(--dr-wall) url(img/fond-ivoire.jpg) center/cover no-r
 #intro.open .portal{transform:translate(-50%,-46%) scale(1.9)}
 #intro.open .dtop,#intro.open .dbot,#intro.open .hint,#intro.open #skip{opacity:0!important;pointer-events:none;animation:none!important}
 @media (prefers-reduced-motion:reduce){#intro .leaf,#intro .portal{transition-duration:.01s}}
+/* papier ivoire gaufré sur tout le site */
+html,body{background:#f7f2e8 url(img/papier-ivoire.jpg) 0 0/640px repeat!important}
+.paper,#lieu .paper{background:#f7f2e8 url(img/papier-ivoire.jpg) 0 0/640px repeat!important}
 /* esperluette du logo C&N */
 .ampg{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.28em;margin:0 .04em;background:currentColor;-webkit-mask:url(img/cn-amp.png) center/contain no-repeat;mask:url(img/cn-amp.png) center/contain no-repeat}
 .hero h1.names .amp .ampg{width:1.6em;height:1.6em;vertical-align:-.45em}
